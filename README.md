@@ -44,14 +44,47 @@ When we apply an active high signal to the signal pin of the relay module from a
 
  
 # PROGRAM:
+#define BLYNK_TEMPLATE_ID "TMPL3FC5OeIaF"
+#define BLYNK_TEMPLATE_NAME "LED Control"
+#define BLYNK_AUTH_TOKEN "YOUR_NEW_AUTH_TOKEN"
 
+#define BLYNK_PRINT Serial
+
+#include <WiFiS3.h>
+#include <BlynkSimpleWifi.h>
+
+char ssid[] = "YOUR_WIFI_NAME";
+char pass[] = "YOUR_WIFI_PASSWORD";
+
+BLYNK_WRITE(V0)
+{
+  int value = param.asInt();
+  digitalWrite(LED_BUILTIN, value);
+}
+
+void setup()
+{
+  Serial.begin(115200);
+
+  pinMode(LED_BUILTIN, OUTPUT);
+  digitalWrite(LED_BUILTIN, LOW);
+
+  Blynk.begin(BLYNK_AUTH_TOKEN, ssid, pass);
+}
+
+void loop()
+{
+  Blynk.run();
+}
 
  
 # Output:
+<img width="358" height="501" alt="image" src="https://github.com/user-attachments/assets/6be68cb9-c02f-439e-89b9-d5090f19904f" />
+<img width="358" height="531" alt="image" src="https://github.com/user-attachments/assets/24d4dbd6-901d-413c-b816-aa01f4de2ce5" />
 
 
 
 ## Result:
-
+Thus, output has been verified.
 
 
